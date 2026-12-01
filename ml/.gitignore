@@ -19,6 +19,10 @@ data/*
 *.tsv
 *.dat
 *.json
+# Kết quả đánh giá dùng để tái lập số liệu trong báo cáo (Chương 4, Phụ lục B)
+!evaluation_report_unified.json
+!evaluation_report_tuning.json
+!evaluation_report_extended.json
 
 # Model files (Không commit model nặng)
 models/*

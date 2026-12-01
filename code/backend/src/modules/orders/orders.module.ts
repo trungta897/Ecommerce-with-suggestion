@@ -14,6 +14,7 @@ import { MailModule } from '../mail/mail.module';
 import { StorageModule } from '../storage/storage.module';
 import { PaymentModule } from '../payment/payment.module';
 import { OrdersEventsSubscriber } from './orders-events.subscriber';
+import { requireSecret } from '../../common/utils/secrets.helper';
 
 @Module({
   imports: [
@@ -22,7 +23,11 @@ import { OrdersEventsSubscriber } from './orders-events.subscriber';
     StorageModule,
     PaymentModule,
     JwtModule.register({
-      secret: process.env.JWT_SECRET || 'fallback_secret_key_change_me',
+      secret: requireSecret(
+        process.env.JWT_SECRET,
+        'JWT_SECRET',
+        'fallback_secret_key_change_me',
+      ),
     }),
   ],
   controllers: [OrdersController],

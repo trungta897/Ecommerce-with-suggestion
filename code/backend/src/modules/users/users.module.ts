@@ -4,12 +4,17 @@ import { UsersService } from './users.service';
 import { UsersController } from './users.controller';
 import { AdminUsersController } from './admin-users.controller';
 import { MailModule } from '../mail/mail.module';
+import { requireSecret } from '../../common/utils/secrets.helper';
 
 @Module({
   imports: [
     MailModule,
     JwtModule.register({
-      secret: process.env.JWT_SECRET || 'fallback_secret_key_change_me',
+      secret: requireSecret(
+        process.env.JWT_SECRET,
+        'JWT_SECRET',
+        'fallback_secret_key_change_me',
+      ),
     }),
   ],
   controllers: [UsersController, AdminUsersController],
